@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Pseudo-Classes & Pseudo-Elements Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+body{margin:0;background:white;min-height:100vh}
+
+header{
+  padding:14px 20px;
+  background:lightgray;
+  border-bottom:3px solid blue;
+  font-size:22px;
+  font-weight:bold;
+  color:darkblue;
+}
+
+.app{display:flex;height:calc(100vh - 70px)}
+
+.controls{
+  width:380px;
+  padding:16px;
+  background:aliceblue;
+  border-right:2px solid blue;
+}
+
+.controls h2{margin:8px 0 14px;color:darkblue}
+
+.sub{font-weight:bold;margin:12px 0 6px;color:navy}
+
+.group{margin-bottom:14px}
+
+select,button{
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid gray;
+  margin-bottom:6px;
+  font-size:14px;
+}
+
+button{background:blue;color:white;cursor:pointer}
+
+.demo{flex:1;padding:20px}
+
+.stage{
+  min-height:220px;
+  border:3px dashed blue;
+  border-radius:12px;
+  padding:20px;
+}
+
+.box{
+  padding:14px;
+  margin-bottom:14px;
+  border:1px solid gray;
+  border-radius:8px;
+}
+
+input{
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid gray;
+}
+
+.code{
+  background:black;
+  color:white;
+  padding:10px;
+  border-radius:8px;
+  font-family:Consolas,monospace;
+  margin:12px 0;
+  white-space:pre-line;
+}
+
+.desc{
+  background:lightgray;
+  border-left:5px solid blue;
+  padding:10px;
+  border-radius:8px;
+  white-space:pre-line;
+}
+
+.hoverEffect:hover{background:lightblue}
+.activeEffect:active{background:cyan}
+.focusEffect:focus{
+  border:2px solid red;
+  outline:none;
+}
+
+.firstChildEffect li:first-child{color:green;font-weight:bold}
+.lastChildEffect li:last-child{color:red;font-weight:bold}
+
+.beforeEffect::before{content:"★ ";color:orange}
+.afterEffect::after{content:" ✔";color:green}
+.firstLetterEffect::first-letter{font-size:28px;color:blue;font-weight:bold}
+.firstLineEffect::first-line{color:red;font-weight:bold}
+
+.nthChildEffectOdd li:nth-child(odd){background: cyan}
+.nthChildEffectEven li:nth-child(even){background: green}
+</style>
+</head>
+
+<body>
+
+<header>CSS Pseudo-Classes & Pseudo-Elements Demo</header>
+
+<div class="app">
+
+<div class="controls">
+
+<h2>Pseudo Selectors</h2>
+
+<div class="sub">Pseudo-classes</div>
+<div class="group">
+<select onchange="applyPseudoClass(this.value)">
+<option disabled selected>Choose</option>
+<option value="hover">:hover</option>
+<option value="active">:active</option>
+<option value="focus">:focus</option>
+<option value="first-child">:first-child</option>
+<option value="last-child">:last-child</option>
+<option value="nth-child-odd">:nth-child(odd)</option>
+<option value="nth-child-even">:nth-child(even)</option>
+</select>
+</div>
+
+<div class="sub">Pseudo-elements</div>
+<div class="group">
+<select onchange="applyPseudoElement(this.value)">
+<option disabled selected>Choose</option>
+<option value="before">::before</option>
+<option value="after">::after</option>
+<option value="first-letter">::first-letter</option>
+<option value="first-line">::first-line</option>
+</select>
+</div>
+
+<button onclick="resetAll()">Reset</button>
+
+</div>
+
+<div class="demo">
+
+<h2>Live Preview</h2>
+
+<div class="stage">
+<div id="box" class="box">Hover or click this box</div>
+
+<input id="input" placeholder="Click to focus">
+
+<ul id="list" class="box">
+<li>First item</li>
+<li>Middle item</li>
+<li>Last item</li>
+</ul>
+
+<p id="para" class="box">
+Pseudo-elements style parts of content without extra HTML.
+They are purely CSS based.
+</p>
+</div>
+
+<h2>Minimal CSS Used</h2>
+<div id="code" class="code">Select an option</div>
+<div id="desc" class="desc">Description will appear here</div>
+
+</div>
+
+</div>
+
+<script>
+const box=document.getElementById("box");
+const input=document.getElementById("input");
+const list=document.getElementById("list");
+const para=document.getElementById("para");
+const code=document.getElementById("code");
+const desc=document.getElementById("desc");
+
+function clearClasses(){
+  box.className="box";
+  input.className="";
+  list.className="box";
+  para.className="box";
+}
+
+function applyPseudoClass(v){
+  clearClasses();
+
+  if(v==="hover"){
+    box.classList.add("hoverEffect");
+    code.innerText=
+`.Box1:hover{
+  background: lightblue;
+}`;
+    desc.innerText="Applies style when the mouse pointer moves over the element.";
+  }
+
+  if(v==="active"){
+    box.classList.add("activeEffect");
+    code.innerText=
+`.Box1:active{
+  background: cyan;
+}`;
+    desc.innerText="Applies style while the element is being clicked.";
+  }
+
+  if(v==="focus"){
+    input.classList.add("focusEffect");
+    code.innerText=
+`.Box2:focus{
+  border-color: red;
+}`;
+    desc.innerText="Applies style when an element receives focus.";
+  }
+
+  if(v==="first-child"){
+    list.classList.add("firstChildEffect");
+    code.innerText=
+`li:first-child{
+  color: green;
+  font-weight: bold;
+}`;
+    desc.innerText="Selects and styles the first child element.";
+  }
+
+  if(v==="last-child"){
+    list.classList.add("lastChildEffect");
+    code.innerText=
+`li:last-child{
+  color: red;
+  font-weight: bold;
+}`;
+    desc.innerText="Selects and styles the last child element.";
+  }
+
+  if(v==="nth-child-odd"){
+    list.classList.add("nthChildEffectOdd");
+    code.innerText=
+`li:nth-child(odd){
+  background: cyan;
+}`;
+    desc.innerText="Applies background color cyan to all odd children.";
+  }
+
+  if(v==="nth-child-even"){
+    list.classList.add("nthChildEffectEven");
+    code.innerText=
+`li:nth-child(even){
+  background: green;
+}`;
+    desc.innerText="Applies background color green to all even children.";
+  }
+}
+
+function applyPseudoElement(v){
+  clearClasses();
+
+  if(v==="before"){
+    para.classList.add("beforeEffect");
+    code.innerText=
+`p::before{
+  content: "★ ";
+  color: orange;
+}`;
+    desc.innerText="Inserts content before the element text.";
+  }
+
+  if(v==="after"){
+    para.classList.add("afterEffect");
+    code.innerText=
+`p::after{
+  content: " ✔";
+  color: green;
+}`;
+    desc.innerText="Inserts content after the element text.";
+  }
+
+  if(v==="first-letter"){
+    para.classList.add("firstLetterEffect");
+    code.innerText=
+`p::first-letter{
+  font-size: 28px;
+  color: blue;
+  font-weight: bold;
+}`;
+    desc.innerText="Styles only the first letter of text.";
+  }
+
+  if(v==="first-line"){
+    para.classList.add("firstLineEffect");
+    code.innerText=
+`p::first-line{
+  color: red;
+  font-weight: bold;
+}`;
+    desc.innerText="Styles only the first visible line of text.";
+  }
+}
+
+function resetAll(){
+  clearClasses();
+  code.innerText="Select an option";
+  desc.innerText="Description will appear here";
+  document.querySelectorAll("select").forEach(s=>s.selectedIndex=0);
+}
+</script>
+
+</body>
+</html>
